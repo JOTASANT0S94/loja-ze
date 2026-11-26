@@ -43,7 +43,7 @@ const servidor = http.createServer(async (req, res) => {
     }
 
     // POST /api/categorias -> cadastra uma categoria nova
-    if (req.url === '/api/categorias' && req.method === 'POST') {
+    if (req.url === '/api/categoria' && req.method === 'POST') {
         let corpo
         try { corpo = await lerCorpo(req) }
         catch { return responderJSON(res, 400, { erro: 'JSON inválido' }) }
