@@ -12,8 +12,8 @@ const arquivos = {
     '/': { arquivo: 'index.html', tipo: 'text/html; charset=utf-8' },
     '/index.html': { arquivo: 'index.html', tipo: 'text/html; charset=utf-8' },
     '/app.js': { arquivo: 'app.js', tipo: 'text/javascript; charset=utf-8' },
-    '/style.css': { arquivo: 'style.css', tipo: 'text/css; charset=utf-8' }
-    
+    '/style.css': { arquivo: 'style.css', tipo: 'text/css; charset=utf-8' },
+    '/favicon.ico': { arquivo: 'favicon.ico', tipo: 'image/x-icon' } // <-- Adicione esta linha
 }
 
 function responderJSON(res, status, dados) {
