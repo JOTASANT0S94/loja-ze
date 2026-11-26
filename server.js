@@ -55,6 +55,7 @@ const servidor = http.createServer(async (req, res) => {
             'INSERT INTO categoria (descricao) VALUES ($1) RETURNING *',
             [descricao]
         )
+
         if (linhas === null) return responderJSON(res, 500, { erro: 'Falha ao inserir no banco' })
         return responderJSON(res, 201, linhas[0])
     }
@@ -73,3 +74,5 @@ const servidor = http.createServer(async (req, res) => {
 servidor.listen(PORTA, () => {
     console.log(`Loja do Zé rodando em http://localhost:${PORTA}`)
 })
+
+module.exports = (req, res) => servidor.emit("request", req,res)

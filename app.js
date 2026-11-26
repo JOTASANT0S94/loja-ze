@@ -82,7 +82,7 @@ function criarItemVisualizacao(categoria){
     btnExcluir.textContent='Excluir'
     btnExcluir.className='btn btn-excluir'
     btnExcluir.addEventListener('click',()=>{
-        excluirCategoria(categoria)
+    excluirCategoria(categoria)
     })
 
     const acoes = document.createElement('div')
@@ -91,6 +91,33 @@ function criarItemVisualizacao(categoria){
     acoes.append(btnEditar,btnExcluir)
     item.append(info,acoes)
     return item
+}
+async function excluirCategoria(categoria) {
+    // 1. Pede confirmação antes de apagar
+    const confirmou = confirm(`Tem certeza que deseja excluir a categoria "${categoria.descricao}"?`);
+    if (!confirmou) return;
+
+    try {
+        // 2. Faz a requisição DELETE enviando o ID na URL
+        // ATENÇÃO: Verifique no seu back-end se a rota é /api/categoria/ ou /api/categorias/
+        const resposta = await fetch(`/api/categoria${categoria.id_categoria}`, {
+            method: 'DELETE'
+        });
+
+        // 3. Verifica se o servidor deu algum erro
+        if (!resposta.ok) {
+            const erroTexto = await resposta.text();
+            throw new Error(`Erro ${resposta.status}: ${erroTexto}`);
+        }
+
+        // 4. Mostra aviso e atualiza a lista na tela
+        mostrarMensagem(`Categoria "${categoria.descricao}" excluída com sucesso!`);
+        carregarCategorias();
+
+    } catch (error) {
+        console.error("Erro ao excluir:", error);
+        mostrarMensagem(`Erro ao excluir: ${error.message}`, 'erro');
+    }
 }
 
 function montarLista(dados)
@@ -148,6 +175,34 @@ function criarItemEdicao(categoria){
     btnSalvar.className = 'btn btn-salvar'
     btnSalvar.addEventListener('click',() => salvarEdicao(categoria,input.value))
 
+async function excluirCategoria(categoria) {
+    // 1. Pede confirmação antes de apagar
+    const confirmou = confirm(`Tem certeza que deseja excluir a categoria "${categoria.descricao}"?`);
+    if (!confirmou) return;
+
+    try {
+        // 2. Faz a requisição DELETE enviando o ID na URL
+        // ATENÇÃO: Verifique no seu back-end se a rota é /api/categoria/ ou /api/categorias/
+        const resposta = await fetch(`/api/categoria/${categoria.id_categoria}`, {
+            method: 'DELETE'
+        });
+
+        // 3. Verifica se o servidor deu algum erro
+        if (!resposta.ok) {
+            const erroTexto = await resposta.text();
+            throw new Error(`Erro ${resposta.status}: ${erroTexto}`);
+        }
+
+        // 4. Mostra aviso e atualiza a lista na tela
+        mostrarMensagem(`Categoria "${categoria.descricao}" excluída com sucesso!`);
+        carregarCategorias();
+
+    } catch (error) {
+        console.error("Erro ao excluir:", error);
+        mostrarMensagem(`Erro ao excluir: ${error.message}`, 'erro');
+    }
+}
+    
 
     const btnCancelar = document.createElement('button')
     btnCancelar.textContent = 'Cancelar'
