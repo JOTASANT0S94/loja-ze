@@ -60,6 +60,34 @@ const servidor = http.createServer(async (req, res) => {
         return responderJSON(res, 201, linhas[0])
     }
 
+// Cole esta parte no seu server.js / back-end:
+    if (req.url.startsWith('/api/categoria/') && req.method === 'DELETE') {
+        const partes = req.url.split('/');
+        const id = partes[3]; 
+
+        if (!id || isNaN(id)) {
+            return responderJSON(res, 400, { erro: 'ID inválido' });
+        }
+
+        const linhas = await executarQueryNeon(
+            'DELETE FROM categoria WHERE id_categoria = $1 RETURNING *',
+            [id]
+        );
+
+        if (linhas === null) {
+            return responderJSON(res, 500, { erro: 'Falha ao excluir no banco' });
+        }
+
+        if (linhas.length === 0) {
+            return responderJSON(res, 404, { erro: 'Categoria não encontrada' });
+        }
+
+        return responderJSON(res, 200, { 
+            mensagem: 'Categoria excluída com sucesso', 
+            categoria: linhas[0] 
+        });
+    }
+    
     // Arquivos da página
     const rota = arquivos[req.url]
     if (rota) {
@@ -72,10 +100,11 @@ const servidor = http.createServer(async (req, res) => {
 })
 
 
-if(require.main ===module){
+if(require.main ===module)
+{
 servidor.listen(PORTA, () => {
     console.log(`Loja do Zé rodando em http://localhost:${PORTA}`)
 })
 }
-module.exports = (req, res) => servidor.emit("request", req,res)    
+module.exports = (req, res) => servidor.emit("request",req,res)    
 
